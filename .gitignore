@@ -1,0 +1,32 @@
+# Node.js dependencies
+aapathelp/frontend/node_modules/
+aapathelp/frontend/dist/
+aapathelp/frontend/dist-ssr/
+aapathelp/frontend/npm-debug.log*
+aapathelp/frontend/yarn-debug.log*
+aapathelp/frontend/yarn-error.log*
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+*$py.class
+aapathelp/backend/__pycache__/
+aapathelp/backend/venv/
+aapathelp/backend/.venv/
+venv/
+.venv/
+env/
+.env
+
+# Editor & IDE configs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# OS generated files
+.DS_Store
+Thumbs.db
