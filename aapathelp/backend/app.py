@@ -3,31 +3,22 @@ from flask_cors import CORS
 import re
 
 app = Flask(__name__)
-# CORS allows your frontend running on a different port (e.g., 5173) to communicate safely with this backend
 CORS(app)
 
 def preprocess_text(text):
-    """
-    Step 1 of the NLP Pipeline: Preprocessing
-    Converts text to lowercase and strips out special characters.
-    """
     text = text.lower()
     text = re.sub(r'[^\w\s]', '', text)
     return text
 
 def tokenize_and_score(clean_text):
-    """
-    Steps 2 & 3 of the NLP Pipeline: Tokenization & Keyword Scoring
-    Splits text into individual tokens and aggregates priority weights.
-    """
     tokens = clean_text.split()
     score = 0
     
-    # Define weight maps for clinical emergency markers
+    # weight maps for clinical emergency markers
     critical_keywords = ['heart', 'chest', 'breathing', 'unconscious', 'stroke', 'blood', 'bleeding', 'choking']
     urgent_keywords = ['pain', 'broken', 'fracture', 'burn', 'fall', 'fever', 'vomiting']
     
-    # Scans tokens and calculates cumulative severity score
+    #cumulative severity score
     for token in tokens:
         if token in critical_keywords:
             score += 50
@@ -37,10 +28,7 @@ def tokenize_and_score(clean_text):
     return tokens, score
 
 def classify_severity(score, tokens):
-    """
-    Step 4 of the NLP Pipeline: Intent & Severity Classification
-    Uses deterministic classification thresholds based on accumulated features.
-    """
+    #deterministic classification thresholds
     if score >= 50:
         return "CRITICAL", "Emergency Trauma & Cardiac Care"
     elif score >= 20:
@@ -62,8 +50,8 @@ def triage_endpoint():
     tokens, total_score = tokenize_and_score(cleaned)
     severity, category = classify_severity(total_score, tokens)
     
-    # Construct the JSON output payload
-    response_payload = {
+    # JSON output
+    response = {
         'raw_input': raw_text,
         'tokens_processed': len(tokens),
         'severity_score': total_score,
@@ -71,7 +59,7 @@ def triage_endpoint():
         'assigned_department': category
     }
     
-    return jsonify(response_payload)
+    return jsonify(response)
 
 if __name__ == '__main__':
     # Runs the server locally on port 5000
